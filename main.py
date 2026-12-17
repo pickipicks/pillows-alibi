@@ -35,6 +35,10 @@ def write_entry(out_path: str) -> None:
     assert text == text.strip() and text, "entry must not be blank"
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
+    # Round-trip check: read the file back and make sure the grader
+    # will see exactly the validated line, not a partial write.
+    with open(out_path, "r", encoding="utf-8", newline="") as f:
+        assert f.read() == text + "\n", "entry.txt does not match the line"
 
 
 def main() -> None:
